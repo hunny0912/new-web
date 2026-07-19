@@ -1,0 +1,282 @@
+@import "tailwindcss";
+
+@theme inline {
+  --font-sans: var(--font-inter), ui-sans-serif, system-ui, sans-serif;
+  --font-serif: var(--font-playfair), Georgia, serif;
+}
+
+:root {
+  color-scheme: dark;
+  scroll-behavior: smooth;
+  --gold: #a78b71;
+  --gold-light: #c9b8a0;
+  --gold-hover: #e8d5b7;
+  --ink: #0a0a0a;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  overflow-x: hidden;
+  background-color: #0a0a0a;
+  background-image: radial-gradient(rgba(255, 255, 255, 0.08) 1px, transparent 1px);
+  background-size: 32px 32px;
+  font-family: var(--font-sans);
+}
+
+::selection {
+  background: rgba(167, 139, 113, 0.45);
+  color: #fff;
+}
+
+/* ---------- Glassmorphism ---------- */
+.glass {
+  background: rgba(255, 255, 255, 0.03);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.glass-strong {
+  background: rgba(255, 255, 255, 0.05);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  border: 1px solid rgba(255, 255, 255, 0.12);
+}
+
+.gold-glow {
+  box-shadow: 0 0 100px rgba(167, 139, 113, 0.2);
+}
+
+.transition-lux {
+  transition: all 0.45s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+/* ---------- Per-letter blur reveal ---------- */
+.blur-letter {
+  display: inline-block;
+  opacity: 0;
+  transform: translateY(26px);
+  filter: blur(10px);
+  will-change: transform, filter, opacity;
+}
+
+.blur-text.is-visible .blur-letter {
+  animation: letterReveal 0.9s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+@keyframes letterReveal {
+  to {
+    opacity: 1;
+    transform: translateY(0);
+    filter: blur(0);
+  }
+}
+
+/* ---------- Scroll fade card ---------- */
+.reveal-up {
+  opacity: 0;
+  transform: translateY(34px);
+  transition: opacity 0.9s cubic-bezier(0.4, 0, 0.2, 1), transform 0.9s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.reveal-up.is-visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* ---------- Hero 3D scene (gold spectrum) ---------- */
+.perspective-hero {
+  perspective: 1100px;
+}
+
+.scene-3d {
+  transform-style: preserve-3d;
+  animation: sceneFloat 7s ease-in-out infinite alternate;
+}
+
+.cube-3d {
+  position: absolute;
+  inset: 50%;
+  width: clamp(150px, 28vw, 250px);
+  height: clamp(150px, 28vw, 250px);
+  transform-style: preserve-3d;
+  transform: translate(-50%, -50%) rotateX(-18deg) rotateY(28deg);
+  animation: cubeSpin 18s linear infinite;
+}
+
+.cube-face {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  border: 1px solid rgba(232, 213, 183, 0.28);
+  background: linear-gradient(135deg, rgba(167, 139, 113, 0.2), rgba(10, 10, 10, 0.55));
+  box-shadow: inset 0 0 45px rgba(232, 213, 183, 0.08), 0 0 45px rgba(167, 139, 113, 0.18);
+  color: #e8d5b7;
+  font-size: clamp(0.95rem, 3vw, 1.8rem);
+  font-weight: 800;
+  letter-spacing: 0.2em;
+  backdrop-filter: blur(14px);
+}
+
+.cube-front { transform: translateZ(clamp(75px, 14vw, 125px)); }
+.cube-back { transform: rotateY(180deg) translateZ(clamp(75px, 14vw, 125px)); }
+.cube-right { transform: rotateY(90deg) translateZ(clamp(75px, 14vw, 125px)); }
+.cube-left { transform: rotateY(-90deg) translateZ(clamp(75px, 14vw, 125px)); }
+.cube-top { transform: rotateX(90deg) translateZ(clamp(75px, 14vw, 125px)); }
+.cube-bottom { transform: rotateX(-90deg) translateZ(clamp(75px, 14vw, 125px)); }
+
+.orb {
+  position: absolute;
+  border-radius: 999px;
+  filter: blur(1px);
+  opacity: 0.75;
+}
+
+.orb-a {
+  left: 7%;
+  top: 18%;
+  width: 90px;
+  height: 90px;
+  background: radial-gradient(circle, #e8d5b7, transparent 70%);
+  animation: orbitA 9s ease-in-out infinite;
+}
+
+.orb-b {
+  right: 7%;
+  top: 28%;
+  width: 130px;
+  height: 130px;
+  background: radial-gradient(circle, #a78b71, transparent 70%);
+  animation: orbitB 11s ease-in-out infinite;
+}
+
+.orb-c {
+  bottom: 12%;
+  left: 24%;
+  width: 110px;
+  height: 110px;
+  background: radial-gradient(circle, #c9b8a0, transparent 70%);
+  animation: orbitC 10s ease-in-out infinite;
+}
+
+.glass-card {
+  position: absolute;
+  width: min(230px, 48vw);
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  border-radius: 28px;
+  background: rgba(255, 255, 255, 0.04);
+  padding: 18px;
+  box-shadow: 0 24px 70px rgba(0, 0, 0, 0.45), 0 0 60px rgba(167, 139, 113, 0.12);
+  backdrop-filter: blur(12px);
+  transform-style: preserve-3d;
+}
+
+.glass-card span {
+  display: block;
+  font-size: 0.72rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.22em;
+}
+
+.glass-card strong {
+  margin-top: 8px;
+  display: block;
+  color: white;
+  font-size: 2rem;
+  line-height: 1;
+}
+
+.card-one {
+  left: 2%;
+  bottom: 16%;
+  animation: cardOne 6s ease-in-out infinite alternate;
+}
+
+.card-two {
+  right: 0;
+  top: 10%;
+  animation: cardTwo 6s ease-in-out infinite alternate;
+}
+
+.mini-bars {
+  margin-top: 16px;
+  display: flex;
+  height: 52px;
+  align-items: end;
+  gap: 8px;
+}
+
+.mini-bars i {
+  flex: 1;
+  border-radius: 999px;
+  background: linear-gradient(to top, #8a6f57, #e8d5b7);
+}
+
+.mini-bars i:nth-child(1) { height: 35%; }
+.mini-bars i:nth-child(2) { height: 58%; }
+.mini-bars i:nth-child(3) { height: 48%; }
+.mini-bars i:nth-child(4) { height: 78%; }
+.mini-bars i:nth-child(5) { height: 100%; }
+
+/* ---------- Neural connection lines ---------- */
+.node-line {
+  stroke-width: 2.5;
+  animation: pulsingBranch 3.2s ease-in-out infinite;
+}
+
+.node-line-dash {
+  stroke-dasharray: 5 15;
+  animation: flowDash 6s linear infinite, pulsingBranch 3.2s ease-in-out infinite;
+}
+
+@keyframes pulsingBranch {
+  0%, 100% { opacity: 0.4; }
+  50% { opacity: 0.7; }
+}
+
+@keyframes flowDash {
+  to { stroke-dashoffset: -200; }
+}
+
+@keyframes cubeSpin {
+  0% { transform: translate(-50%, -50%) rotateX(-18deg) rotateY(0deg); }
+  100% { transform: translate(-50%, -50%) rotateX(-18deg) rotateY(360deg); }
+}
+
+@keyframes sceneFloat {
+  from { transform: translateY(10px) rotateX(0deg); }
+  to { transform: translateY(-18px) rotateX(5deg); }
+}
+
+@keyframes orbitA { 50% { transform: translate3d(80px, 40px, 90px) scale(1.1); } }
+@keyframes orbitB { 50% { transform: translate3d(-70px, 60px, 120px) scale(0.92); } }
+@keyframes orbitC { 50% { transform: translate3d(130px, -45px, 80px) scale(1.08); } }
+
+@keyframes cardOne {
+  from { transform: rotateY(-14deg) translateZ(70px); }
+  to { transform: rotateY(10deg) translate3d(22px, -18px, 120px); }
+}
+
+@keyframes cardTwo {
+  from { transform: rotateY(12deg) translateZ(90px); }
+  to { transform: rotateY(-10deg) translate3d(-24px, 22px, 130px); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.001ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.001ms !important;
+    scroll-behavior: auto !important;
+  }
+  .blur-letter, .reveal-up {
+    opacity: 1 !important;
+    transform: none !important;
+    filter: none !important;
+  }
+}
